@@ -1,0 +1,100 @@
+@startuml
+
+!theme plain
+top to bottom direction
+skinparam linetype ortho
+
+interface Command << interface >> {
+  + execute(): void
+}
+class GameContext {
+  + GameContext(): 
+  + handleInput(String): void
+   state: GameState
+}
+class GameManager {
+  - GameManager(): 
+  - instance: GameManager
+  + initializeGame(): Scene
+  - drawBoard(): void
+   instance: GameManager
+}
+interface GameState << interface >> {
+  + handleInput(String): void
+}
+class Main {
+  + Main(): 
+}
+class MoveLeftCommand {
+  + MoveLeftCommand(Tetrimino, int[][]): 
+  - movePieceLeft(Tetrimino, int[][], int, int): void
+  + execute(): void
+  - canMoveLeft(Tetrimino, int[][], int, int): boolean
+  - clearPieceFromBoard(Tetrimino, int[][]): void
+}
+class MoveLeftStrategy {
+  + MoveLeftStrategy(): 
+  - movePiece(Tetrimino, int[][], int, int): void
+  - clearPieceFromBoard(Tetrimino, int[][]): void
+  + move(Tetrimino, int[][]): void
+  - canMoveLeft(Tetrimino, int[][], int, int): boolean
+}
+class MoveRightCommand {
+  + MoveRightCommand(Tetrimino, int[][]): 
+  - canMoveRight(Tetrimino, int[][], int, int): boolean
+  + execute(): void
+  - clearPieceFromBoard(Tetrimino, int[][]): void
+  - moveRight(Tetrimino, int[][]): void
+  - movePiece(Tetrimino, int[][], int, int): void
+}
+class MoveRightStrategy {
+  + MoveRightStrategy(): 
+  - movePiece(Tetrimino, int[][], int, int): void
+  + move(Tetrimino, int[][]): void
+  - clearPieceFromBoard(Tetrimino, int[][]): void
+  - canMoveRight(Tetrimino, int[][], int, int): boolean
+}
+interface MoveStrategy << interface >> {
+  + move(Tetrimino, int[][]): void
+}
+class PausedState {
+  + PausedState(): 
+  + handleInput(String): void
+}
+class PlayingState {
+  + PlayingState(): 
+  + handleInput(String): void
+}
+class Tetrimino {
+  + Tetrimino(): 
+  # shape: int[][]
+  + rotate(): void
+   shape: int[][]
+}
+class TetriminoFactory {
+  + TetriminoFactory(): 
+  + createTetrimino(String): Tetrimino
+}
+class TetriminoI {
+  + TetriminoI(): 
+  + rotate(): void
+}
+class TetriminoO {
+  + TetriminoO(): 
+  + rotate(): void
+}
+class TetriminoT {
+  + TetriminoT(): 
+  + rotate(): void
+}
+
+MoveLeftCommand    -[#008200,dashed]-^  Command           
+MoveLeftStrategy   -[#008200,dashed]-^  MoveStrategy      
+MoveRightCommand   -[#008200,dashed]-^  Command           
+MoveRightStrategy  -[#008200,dashed]-^  MoveStrategy      
+PausedState        -[#008200,dashed]-^  GameState         
+PlayingState       -[#008200,dashed]-^  GameState         
+TetriminoI         -[#000082,plain]-^  Tetrimino         
+TetriminoO         -[#000082,plain]-^  Tetrimino         
+TetriminoT         -[#000082,plain]-^  Tetrimino         
+@enduml
